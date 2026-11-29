@@ -1,0 +1,186 @@
+
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#090a0e" />
+  <title>FORM — 3D Wallpaper Studio</title>
+  <link rel="icon" type="image/png" href="/image.png" />
+</head>
+
+<body>
+  <div id="app">
+
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-icon">F</span>
+        <span>FORM</span>
+        <span class="brand-subtitle">WALLPAPER STUDIO</span>
+      </div>
+
+      <div class="header-actions">
+        <button id="randomize" class="secondary-button">↻ Randomize</button>
+        <button id="reset" class="secondary-button">Reset</button>
+        <button id="export" class="primary-button">Export wallpaper ↗</button>
+      </div>
+    </header>
+
+    <main class="workspace">
+
+      <aside class="sidebar">
+
+        <section class="control-section">
+          <div class="section-heading">
+            <span>01 / GEOMETRY</span>
+            <span id="object-count">50 OBJECTS</span>
+          </div>
+          <input id="object-search" type="search" placeholder="Search objects..." autocomplete="off" />
+          <div id="object-library" class="object-library"></div>
+        </section>
+
+        <section class="control-section">
+          <div class="section-heading">02 / MATERIAL</div>
+          <select id="material">
+            <option value="matte">Pastel Matte</option>
+            <option value="glossy">Glossy</option>
+            <option value="pearl">Pearlescent</option>
+            <option value="chrome">Chrome</option>
+            <option value="glass">Glass</option>
+            <option value="wireframe">Wireframe</option>
+          </select>
+          <label class="control-label" for="wireframe">
+            Wireframe overlay
+            <input id="wireframe" type="checkbox" />
+          </label>
+        </section>
+
+        <section class="control-section">
+          <div class="section-heading">03 / COLOUR</div>
+          <div id="palette" class="palette"></div>
+          <label class="control-label" for="custom-color">
+            Custom colour
+            <input id="custom-color" type="color" value="#b9a5ff" />
+          </label>
+        </section>
+
+        <section class="control-section">
+          <div class="section-heading">04 / BACKGROUND</div>
+          <div class="background-options">
+            <button class="background-choice active" data-background="#08090d" aria-label="Black background">
+              <span class="background-swatch black"></span>
+              Black
+            </button>
+            <button class="background-choice" data-background="#f4f0e8" aria-label="Cream background">
+              <span class="background-swatch cream"></span>
+              Cream
+            </button>
+          </div>
+        </section>
+
+        <section class="control-section">
+          <div class="section-heading">05 / COMPOSITION</div>
+
+          <label class="slider-label">
+            <span>Scale</span>
+            <output id="scale-value">1.00</output>
+          </label>
+          <input id="scale" type="range" min="0.5" max="2" step="0.01" value="1" />
+
+          <label class="slider-label">
+            <span>Vertical position</span>
+            <output id="position-value">0.00</output>
+          </label>
+          <input id="position" type="range" min="-1.5" max="1.5" step="0.01" value="0" />
+
+          <label class="slider-label">
+            <span>Rotation</span>
+            <output id="rotation-value">0°</output>
+          </label>
+          <input id="rotation" type="range" min="0" max="360" step="1" value="0" />
+
+          <label class="control-label">
+            Auto rotation
+            <input id="auto-rotate" type="checkbox" checked />
+          </label>
+        </section>
+
+        <section class="control-section">
+          <div class="section-heading">06 / LIGHTING</div>
+          <select id="lighting">
+            <option value="studio">Soft studio</option>
+            <option value="dramatic">Dramatic</option>
+            <option value="bright">Bright studio</option>
+            <option value="ambient">Ambient</option>
+          </select>
+
+          <label class="slider-label">
+            <span>Light intensity</span>
+            <output id="light-value">3.0</output>
+          </label>
+          <input id="light-intensity" type="range" min="0" max="8" step="0.1" value="3" />
+        </section>
+
+      </aside>
+
+      <section class="preview-area">
+
+        <!-- Canvas now belongs to the preview area -->
+        <canvas id="scene"></canvas>
+
+        <div class="preview-toolbar">
+          <span>LIVE PREVIEW</span>
+          <span id="selected-object">CLASSIC TORUS KNOT</span>
+        </div>
+
+        <div class="preview-hint">
+          DRAG TO ORBIT · SCROLL TO ZOOM
+        </div>
+
+        <div class="preview-footer">
+          <span>FORM / 001</span>
+          <span>REAL-TIME THREE.JS RENDER</span>
+        </div>
+
+      </section>
+
+    </main>
+
+    <dialog id="export-dialog">
+      <div class="dialog-content">
+        <div class="dialog-header">
+          <h2>Export wallpaper</h2>
+          <button id="close-dialog" class="close-button">✕</button>
+        </div>
+
+        <p>Select your target display resolution.</p>
+
+        <label for="export-size">Device preset</label>
+        <select id="export-size">
+          <option value="iphone16">iPhone 16 Pro Max</option>
+          <option value="iphone17">iPhone 17 Pro Max</option>
+          <option value="mac14">MacBook Pro 14-inch</option>
+          <option value="mac16">MacBook Pro 16-inch</option>
+          <option value="custom">Custom resolution</option>
+        </select>
+
+        <div id="custom-resolution" class="custom-resolution" hidden>
+          <input id="export-width" type="number" min="320" max="8000" value="1920" />
+          <span>×</span>
+          <input id="export-height" type="number" min="320" max="8000" value="1080" />
+        </div>
+
+        <div id="export-status" class="export-status">
+          PNG · High resolution
+        </div>
+
+        <button id="confirm-export" class="primary-button full-width">
+          Generate PNG
+        </button>
+      </div>
+    </dialog>
+
+    <script type="module" src="/src/main.js"></script>
+  </div>
+</body>
+</html>
