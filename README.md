@@ -1,27 +1,15 @@
-# FORM — 3D Wallpaper Studio (learning foundation)
-
-This is the current learning-stage foundation for FORM. It contains the work
-from the first two lessons:
-
-- Vite + vanilla JavaScript setup
-- A full-window Three.js scene
-- Perspective camera and WebGL renderer
-- A TorusKnotGeometry mesh
-- MeshStandardMaterial with editable colour, roughness, and metalness
-- Ambient and directional lights
-- OrbitControls with damping and zoom
-- Continuous object rotation
-- Responsive renderer and camera resizing
-
-This is not yet the full wallpaper generator. It does not yet include the
-50-object library, material presets, lighting controls, or high-resolution
-wallpaper export. Those will be added in later stages.
+# FORM — 3D Wallpaper Studio
+A beautiful 3D wallpaper generator created using three.js.
+Access more than 50 unique objects with customizable lighting and material effects, for the perfect aesthetic background for both mobile and desktop.
 
 ## Requirements
 
 - Node.js 22 or newer recommended
 - npm
 - A modern browser with WebGL support
+
+## Visit the site
+https://abhishekvohra.github.io/FORM---Wallpaper-Engine/
 
 ## Run locally
 
